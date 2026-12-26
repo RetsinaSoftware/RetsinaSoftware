@@ -22,9 +22,17 @@
   <a href="https://github.com/RetsinaSoftware/rino-agave/blob/v4.5.2/docs/mev/OPERATOR.md">Operator guide</a>
 </p>
 
+<p align="center">
+  <b>First install with the Retsina MEV module v1.0.0</b> ·
+  <a href="https://github.com/RetsinaSoftware/mev-runner/blob/main/INSTALL.md">Installation guide</a> ·
+  <a href="https://github.com/RetsinaSoftware/mev-runner/releases/tag/v1.0.0">Archive on the MEV Runner v1.0.0 release</a>
+</p>
+
 ## Arbitrage after a swap
 
-A swap can leave a token cheaper in one pool than in another. Once the swap commits to the block being built, the module can try to buy in one pool and sell in the other. The validator must be leading the slot and have transaction submission enabled. Inclusion and position in the block are not guaranteed.
+A swap can leave a token cheaper in one pool than in another. Once the swap commits to the block being built, the module can try to buy in one pool and sell in the other. For a single triggering transaction, the module compares the eligible routes by estimated net profit and selects at most one to build. Separate triggers stay independent. The validator must be leading the slot and have transaction submission enabled. Inclusion, position in the block and a profit are not guaranteed.
+
+The first-install guide starts the module under an account of its own that cannot log in, without a key and with sending switched off.
 
 ## How it works
 
@@ -48,5 +56,5 @@ A swap can leave a token cheaper in one pool than in another. Once the swap comm
 | --- | --- |
 | [rino-jito](https://github.com/RetsinaSoftware/rino-jito) | Source release based on Jito-Solana. [v4.5.2](https://github.com/RetsinaSoftware/rino-jito/releases/tag/v4.5.2). Includes the [`mev-runner` source](https://github.com/RetsinaSoftware/rino-jito/tree/v4.5.2/mev-runner). |
 | [rino-agave](https://github.com/RetsinaSoftware/rino-agave) | Source release based on Anza Agave. [v4.5.2](https://github.com/RetsinaSoftware/rino-agave/releases/tag/v4.5.2). Includes the [`mev-runner` source](https://github.com/RetsinaSoftware/rino-agave/tree/v4.5.2/mev-runner). |
-| [mev-runner](https://github.com/RetsinaSoftware/mev-runner) | Standalone runner source for both validators. [v1.0.0](https://github.com/RetsinaSoftware/mev-runner/releases/tag/v1.0.0) |
-| [retsina-mev-module](https://github.com/RetsinaSoftware/retsina-mev-module) | Optional binary-only module. No public release. |
+| [mev-runner](https://github.com/RetsinaSoftware/mev-runner) | Standalone runner source for both validators. [v1.0.0](https://github.com/RetsinaSoftware/mev-runner/releases/tag/v1.0.0). The release also carries the first-install archive, which holds the runner source and the module binary. [Installation guide](https://github.com/RetsinaSoftware/mev-runner/blob/main/INSTALL.md). |
+| [retsina-mev-module](https://github.com/RetsinaSoftware/retsina-mev-module) | Optional proprietary module, binary only, with terms provided separately. [v1.0.0](https://github.com/RetsinaSoftware/retsina-mev-module/releases/tag/v1.0.0) |

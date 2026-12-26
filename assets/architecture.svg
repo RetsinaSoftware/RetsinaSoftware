@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 552" width="640" height="552" role="img" aria-labelledby="arch-title arch-desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="arch-title">Rino architecture</title>
+  <desc id="arch-desc">Two processes on one host. The Rino validator publishes a feed over shared memory to mev-runner. The strategy module is a shared library loaded inside mev-runner. Queries and, when enabled, pre-signed transactions return to the validator over shared memory. A Unix socket carries session control between the two processes.</desc>
+
+  <rect x="0" y="0" width="640" height="552" rx="24" ry="24" fill="#0b1f33"/>
+
+  <!-- Process 1: validator -->
+  <rect x="40" y="36" width="560" height="120" rx="14" ry="14" fill="#12314d" stroke="#3ddbb4" stroke-width="2"/>
+  <text x="64" y="82" font-size="26" font-weight="700" fill="#eafff7">Rino validator</text>
+  <text x="64" y="112" font-size="18" fill="#eafff7">Process 1 · builds blocks, publishes the feed</text>
+  <text x="64" y="138" font-size="18" fill="#3ddbb4">Feed is off unless enabled at startup</text>
+
+  <!-- Feed: validator to runner -->
+  <line x1="70" y1="156" x2="70" y2="298" stroke="#3ddbb4" stroke-width="4"/>
+  <path d="M59 296 L81 296 L70 315 Z" fill="#3ddbb4"/>
+  <text x="90" y="216" font-size="20" font-weight="700" fill="#3ddbb4">Feed</text>
+  <text x="90" y="242" font-size="18" fill="#eafff7">shared memory</text>
+
+  <!-- Requests: runner to validator -->
+  <line x1="250" y1="316" x2="250" y2="176" stroke="#eafff7" stroke-width="4"/>
+  <path d="M239 178 L261 178 L250 159 Z" fill="#eafff7"/>
+  <text x="270" y="216" font-size="20" font-weight="700" fill="#eafff7">Requests</text>
+  <text x="270" y="242" font-size="18" fill="#eafff7">account queries,</text>
+  <text x="270" y="266" font-size="18" fill="#eafff7">opt-in pre-signed</text>
+  <text x="270" y="290" font-size="18" fill="#eafff7">transactions</text>
+
+  <!-- Control: Unix socket, both directions -->
+  <line x1="450" y1="176" x2="450" y2="296" stroke="#1fa896" stroke-width="3" stroke-dasharray="7 6"/>
+  <path d="M441 178 L459 178 L450 161 Z" fill="#1fa896"/>
+  <path d="M441 296 L459 296 L450 313 Z" fill="#1fa896"/>
+  <text x="470" y="216" font-size="20" font-weight="700" fill="#1fa896">Control</text>
+  <text x="470" y="242" font-size="18" fill="#eafff7">Unix socket</text>
+
+  <!-- Process 2: runner with the module nested inside -->
+  <rect x="40" y="316" width="560" height="200" rx="14" ry="14" fill="#12314d" stroke="#3ddbb4" stroke-width="2"/>
+  <text x="64" y="360" font-size="26" font-weight="700" fill="#eafff7">mev-runner</text>
+  <text x="64" y="388" font-size="18" fill="#eafff7">Process 2 · passes updates to the module</text>
+
+  <rect x="64" y="406" width="512" height="88" rx="10" ry="10" fill="#3ddbb4"/>
+  <text x="84" y="443" font-size="22" font-weight="700" fill="#0b1f33">Strategy module (.so)</text>
+  <text x="84" y="471" font-size="18" fill="#0b1f33">Loaded by the runner through the open C ABI</text>
+</svg>

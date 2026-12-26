@@ -40,5 +40,5 @@ A swap can leave a token cheaper in one pool than in another. Once the swap comm
 | --- | --- |
 | [rino-jito](https://github.com/RetsinaSoftware/rino-jito) | Source release based on Jito-Solana. Includes the [`mev-runner` source](https://github.com/RetsinaSoftware/rino-jito/tree/main/mev-runner). |
 | [rino-agave](https://github.com/RetsinaSoftware/rino-agave) | Based on Agave. No public release. |
-| [mev-runner](https://github.com/RetsinaSoftware/mev-runner) | Standalone runner source. No public release. |
+| [mev-runner](https://github.com/RetsinaSoftware/mev-runner) | Standalone runner source. [v1.0.0](https://github.com/RetsinaSoftware/mev-runner/releases/tag/v1.0.0) |
 | [retsina-mev-module](https://github.com/RetsinaSoftware/retsina-mev-module) | Optional binary-only module. No public release. |

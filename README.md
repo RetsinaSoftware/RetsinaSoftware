@@ -9,9 +9,17 @@
 `mev-runner` runs alongside the validator on the same host. It loads one strategy module and passes it the updates it subscribes to.
 
 <p align="center">
-  <a href="https://github.com/RetsinaSoftware/rino-jito/releases/latest">Latest release</a> ·
-  <a href="https://github.com/RetsinaSoftware/rino-jito/blob/main/INSTALL.md">Installation guide</a> ·
-  <a href="https://github.com/RetsinaSoftware/rino-jito/blob/main/docs/mev/OPERATOR.md">Operator guide</a>
+  <b>Rino Jito v4.5.2</b> ·
+  <a href="https://github.com/RetsinaSoftware/rino-jito/releases/tag/v4.5.2">Release</a> ·
+  <a href="https://github.com/RetsinaSoftware/rino-jito/blob/v4.5.2/INSTALL.md">Installation guide</a> ·
+  <a href="https://github.com/RetsinaSoftware/rino-jito/blob/v4.5.2/docs/mev/OPERATOR.md">Operator guide</a>
+</p>
+
+<p align="center">
+  <b>Rino Agave v4.5.2</b> ·
+  <a href="https://github.com/RetsinaSoftware/rino-agave/releases/tag/v4.5.2">Release</a> ·
+  <a href="https://github.com/RetsinaSoftware/rino-agave/blob/v4.5.2/INSTALL.md">Installation guide</a> ·
+  <a href="https://github.com/RetsinaSoftware/rino-agave/blob/v4.5.2/docs/mev/OPERATOR.md">Operator guide</a>
 </p>
 
 ## Arbitrage after a swap
@@ -26,7 +34,7 @@ A swap can leave a token cheaper in one pool than in another. Once the swap comm
 
 - The feed carries committed transactions, account updates and bank status over shared memory. It stays off unless you enable it with `--mev-socket`.
 - `--mev-inject` separately enables pre-signed transactions from the module for the operator's own leader slots, within per-slot limits. The validator holds no module keys.
-- On Rino Jito the feed and BAM are mutually exclusive.
+- On Rino Jito the feed and BAM are mutually exclusive. Rino Agave has no BAM.
 
 ## Why operators use it
 
@@ -38,7 +46,7 @@ A swap can leave a token cheaper in one pool than in another. Once the swap comm
 
 | Repository | Status |
 | --- | --- |
-| [rino-jito](https://github.com/RetsinaSoftware/rino-jito) | Source release based on Jito-Solana. Includes the [`mev-runner` source](https://github.com/RetsinaSoftware/rino-jito/tree/main/mev-runner). |
-| [rino-agave](https://github.com/RetsinaSoftware/rino-agave) | Based on Agave. No public release. |
-| [mev-runner](https://github.com/RetsinaSoftware/mev-runner) | Standalone runner source. [v1.0.0](https://github.com/RetsinaSoftware/mev-runner/releases/tag/v1.0.0) |
+| [rino-jito](https://github.com/RetsinaSoftware/rino-jito) | Source release based on Jito-Solana. [v4.5.2](https://github.com/RetsinaSoftware/rino-jito/releases/tag/v4.5.2). Includes the [`mev-runner` source](https://github.com/RetsinaSoftware/rino-jito/tree/v4.5.2/mev-runner). |
+| [rino-agave](https://github.com/RetsinaSoftware/rino-agave) | Source release based on Anza Agave. [v4.5.2](https://github.com/RetsinaSoftware/rino-agave/releases/tag/v4.5.2). Includes the [`mev-runner` source](https://github.com/RetsinaSoftware/rino-agave/tree/v4.5.2/mev-runner). |
+| [mev-runner](https://github.com/RetsinaSoftware/mev-runner) | Standalone runner source for both validators. [v1.0.0](https://github.com/RetsinaSoftware/mev-runner/releases/tag/v1.0.0) |
 | [retsina-mev-module](https://github.com/RetsinaSoftware/retsina-mev-module) | Optional binary-only module. No public release. |

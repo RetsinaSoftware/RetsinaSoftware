@@ -11,20 +11,21 @@
 <p align="center">
   <b>Rino Jito v4.5.2</b> ·
   <a href="https://github.com/RetsinaSoftware/rino-jito/releases/tag/v4.5.2">Release</a> ·
-  <a href="https://github.com/RetsinaSoftware/rino-jito/blob/v4.5.2/INSTALL.md">Installation guide</a> ·
+  <a href="https://github.com/RetsinaSoftware/rino-jito/blob/main/INSTALL.md">Installation guide</a> ·
   <a href="https://github.com/RetsinaSoftware/rino-jito/blob/v4.5.2/docs/mev/OPERATOR.md">Operator guide</a>
 </p>
 
 <p align="center">
   <b>Rino Agave v4.5.2</b> ·
   <a href="https://github.com/RetsinaSoftware/rino-agave/releases/tag/v4.5.2">Release</a> ·
-  <a href="https://github.com/RetsinaSoftware/rino-agave/blob/v4.5.2/INSTALL.md">Installation guide</a> ·
+  <a href="https://github.com/RetsinaSoftware/rino-agave/blob/main/INSTALL.md">Installation guide</a> ·
   <a href="https://github.com/RetsinaSoftware/rino-agave/blob/v4.5.2/docs/mev/OPERATOR.md">Operator guide</a>
 </p>
 
 <p align="center">
-  <b>First install with the Retsina MEV module v1.0.0</b> ·
+  <b>Then the Retsina MEV module v1.0.0</b> ·
   <a href="https://github.com/RetsinaSoftware/mev-runner/blob/main/INSTALL.md">Installation guide</a> ·
+  <a href="https://github.com/RetsinaSoftware/mev-runner/blob/main/OPTIONS.md">All options</a> ·
   <a href="https://github.com/RetsinaSoftware/mev-runner/releases/tag/v1.0.0">Archive on the MEV Runner v1.0.0 release</a>
 </p>
 
@@ -32,7 +33,7 @@
 
 A swap can leave a token cheaper in one pool than in another. Once the swap commits to the block being built, the module can try to buy in one pool and sell in the other. For a single triggering transaction, the module compares the eligible routes by estimated net profit and selects at most one to build. Separate triggers stay independent. The validator must be leading the slot and have transaction submission enabled. Inclusion, position in the block and a profit are not guaranteed.
 
-The first-install guide starts the module under an account of its own that cannot log in, without a key and with sending switched off.
+Install the validator first, then the runner and the module. The installation guide starts the module under an account of its own that cannot log in, without a key and with sending switched off.
 
 ## How it works
 

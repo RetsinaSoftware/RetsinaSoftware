@@ -33,16 +33,18 @@ The same independently versioned runner works with both forks. It runs on the va
   <a href="https://github.com/RetsinaSoftware/mev-runner/releases/tag/v1.0.0">Release</a> ·
   <a href="https://github.com/RetsinaSoftware/mev-runner/blob/main/INSTALL.md">Installation guide</a> ·
   <a href="https://github.com/RetsinaSoftware/mev-runner/blob/main/OPTIONS.md">All options</a> ·
-  <a href="https://github.com/RetsinaSoftware/retsina-mev-module/releases/tag/v1.0.0">Retsina MEV module v1.0.0</a>
+  <a href="https://github.com/RetsinaSoftware/retsina-mev-module/releases/tag/v1.0.1">Retsina MEV module v1.0.1</a>
 </p>
 
-- **Install.** On a host whose validator runs as a systemd service under a non-root user, one command in the installation guide builds the runner from source and installs the optional Retsina MEV module `v1.0.0`. The module is a `.so` file inside the first-install archive, so it needs no separate download.
-- **Account and activation.** The runner gets an account of its own that cannot log in, and the module starts without a key and with sending and injection off. The installer never edits or restarts the validator, and it starts the runner only with your separate approval.
-- **Feed.** Add the same `--mev-socket` and `--mev-runner-uid` options on either fork. On Rino Jito, first save and remove `--bam-url` and `--bam-direct` if present, because the feed and BAM exclude each other. Rino Agave has no BAM. Then restart the validator yourself, as [step 3 of the guide](https://github.com/RetsinaSoftware/mev-runner/blob/main/INSTALL.md#3-validator-options-and-restart) describes.
+- **Install.** On a host whose validator runs as a systemd service under a non-root user, one command in the installation guide builds the runner from source and installs the optional Retsina MEV module `v1.0.1`. The module is a `.so` file inside the first-install archive, so it needs no separate download.
+- **Account and start.** The runner gets an account of its own that cannot log in, and the archive ships the module without a key and with sending and injection off. The installer never edits or restarts the validator, and it starts the runner only with your separate approval.
+- **Two stages.** Stage 1 is feed only, with the shipped runner that sends nothing. Stage 2 is optional. After stage 1 is verified, [Active execution](https://github.com/RetsinaSoftware/mev-runner/blob/main/INSTALL.md#active-execution) gives the module a dedicated funded wallet and turns on sending. The module then signs and sends transactions, also to other leaders outside your own leader slots. This can spend real funds.
+- **Order.** Keep the primary voting. Prepare a caught-up backup under its own unstaked identity, test there, and hand voting over only after the checks, as in [Voting handoff](https://github.com/RetsinaSoftware/mev-runner/blob/main/INSTALL.md#voting-handoff).
+- **Validator options.** Add the same `--mev-socket` and `--mev-runner-uid` options on either fork, with `--mev-inject` and the loopback RPC options for both stages, in one restart. On Rino Jito, first save and remove `--bam-url` and `--bam-direct` if present, because the feed and BAM exclude each other. Rino Agave has no BAM. Then restart the validator yourself, once, as the install guide of your fork describes. [Step 3 of the runner guide](https://github.com/RetsinaSoftware/mev-runner/blob/main/INSTALL.md#3-verify-validator) checks the running validator.
 
 ## Arbitrage after a swap
 
-A swap can leave a token cheaper in one pool than in another. While the validator leads a slot, the Retsina MEV module compares the eligible routes for a single triggering transaction by estimated net profit and selects at most one to build. The guided setup sends nothing. Inclusion, position in the block and a profit are not guaranteed.
+A swap can leave a token cheaper in one pool than in another. While the validator leads a slot, the Retsina MEV module compares the eligible routes for a single triggering transaction by estimated net profit and selects at most one to build. Stage 1 sends nothing. In stage 2 the module signs and sends that transaction from a dedicated wallet, and each can cost [fees](https://solana.com/docs/core/fees). Inclusion, position in the block and a profit are not guaranteed.
 
 ## How it works
 
@@ -51,7 +53,7 @@ A swap can leave a token cheaper in one pool than in another. While the validato
 </p>
 
 - The feed carries committed transactions, account updates and bank status over shared memory. It stays off until the validator starts with `--mev-socket`.
-- `--mev-inject` is a separate, optional validator capability. It accepts pre-signed transactions from the module for the operator's own leader slots, within per-slot limits. It is off by default, and the validator holds no module keys.
+- `--mev-inject` is a separate, optional validator capability. It accepts pre-signed transactions from the module for the operator's own leader slots, within per-slot limits. It is off by default, the guide adds it at the validator's one restart, and the validator holds no module keys.
 
 ## Why operators use it
 
@@ -66,4 +68,4 @@ A swap can leave a token cheaper in one pool than in another. While the validato
 | [rino-jito](https://github.com/RetsinaSoftware/rino-jito) | Validator source release based on Jito-Solana. [v4.5.2](https://github.com/RetsinaSoftware/rino-jito/releases/tag/v4.5.2). Includes the [`mev-runner` source](https://github.com/RetsinaSoftware/rino-jito/tree/v4.5.2/mev-runner). |
 | [rino-agave](https://github.com/RetsinaSoftware/rino-agave) | Validator source release based on Anza Agave. [v4.5.2](https://github.com/RetsinaSoftware/rino-agave/releases/tag/v4.5.2). Includes the [`mev-runner` source](https://github.com/RetsinaSoftware/rino-agave/tree/v4.5.2/mev-runner). |
 | [mev-runner](https://github.com/RetsinaSoftware/mev-runner) | Standalone runner source for both validators. [v1.0.0](https://github.com/RetsinaSoftware/mev-runner/releases/tag/v1.0.0). The release also carries the first-install archive, which holds the runner source and the module binary. [Installation guide](https://github.com/RetsinaSoftware/mev-runner/blob/main/INSTALL.md). |
-| [retsina-mev-module](https://github.com/RetsinaSoftware/retsina-mev-module) | Optional proprietary module, binary only, with terms provided separately. [v1.0.0](https://github.com/RetsinaSoftware/retsina-mev-module/releases/tag/v1.0.0) |
+| [retsina-mev-module](https://github.com/RetsinaSoftware/retsina-mev-module) | Optional proprietary module, binary only, with terms provided separately. [v1.0.1](https://github.com/RetsinaSoftware/retsina-mev-module/releases/tag/v1.0.1) |
